@@ -16,6 +16,7 @@
     "@gfc/ghost": "*",
     "@gfc/hns": "*",
     "@gfc/kitchen": "*",
+    "@gfc/moonlit": "*",
     "@gfc/movingin": "*",
     "@gfc/escape": "*",
     "@gfc/carry": "*",

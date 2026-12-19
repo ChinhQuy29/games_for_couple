@@ -201,6 +201,16 @@ export const GAMES: GameInfo[] = [
     minutes: '10–15 min',
   },
   {
+    id: 'moonlit',
+    title: 'Moonlit Moves',
+    emoji: '🌙',
+    tagline: 'A dance-off on the beat. Hit the steps, land the combos, echo their moves.',
+    path: '/moonlit',
+    status: 'playable',
+    accent: 'sky',
+    minutes: '5–15 min',
+  },
+  {
     id: 'paint-hide',
     title: 'Paint & Hide',
     emoji: '🦎',

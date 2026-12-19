@@ -17,6 +17,7 @@ import RoadTripApp from '@gfc/roadtrip/client';
 import DuetApp from '@gfc/duet/client';
 import FlipApp from '@gfc/flip/client';
 import PetalApp from '@gfc/petal/client';
+import MoonlitApp from '@gfc/moonlit/client';
 import PaintApp from '@gfc/paint/client';
 import WyrApp from '@gfc/wyr/client';
 import NotFound from './portal/NotFound';
@@ -44,6 +45,7 @@ export default function App() {
       <Route path="/codenames/*" element={<DuetApp />} />
       <Route path="/flip/*" element={<FlipApp />} />
       <Route path="/petal/*" element={<PetalApp />} />
+      <Route path="/moonlit/*" element={<MoonlitApp />} />
       <Route path="/paint-hide/*" element={<PaintApp />} />
       <Route path="*" element={<NotFound />} />
     </Routes>

@@ -25,6 +25,7 @@ Silly real-time games for couples who are far apart. Each of you plays on your o
 | 🕵️ **Codenames Duet** | `/codenames` | 25 words, two different secret keys. Take turns giving one-word clues to find all 15 agents together, and avoid the assassins. English or Vietnamese. Co-op. | Keyboard + a call | [README](games/codenames-duet/README.md) · [spec](games/codenames-duet/docs/spec.md) |
 | 🃏 **Flip & Match** | `/flip` | A memory game: flip two tiles, find the pairs. A match keeps your turn going; 3 misses and it passes. Versus or together, 8 to 24 pairs, 5 decks. | Phone or laptop | [README](games/flip-match/README.md) · [spec](games/flip-match/docs/spec.md) |
 | 🌸 **Petal Panic** | `/petal` | Plant seed-bombs, dodge the bursts and paint the garden your color. Four critters, five gardens. Head to head. | Keyboard or phone | [README](games/petal-panic/README.md) · [spec](games/petal-panic/docs/spec.md) |
+| 🌙 **Moonlit Moves** | `/moonlit` | A dance-off on the beat: hit the steps, land the combos, and make up moves your partner has to echo. Four original songs. Head to head. | Keyboard or phone, sound on | [README](games/moonlit-moves/README.md) · [spec](games/moonlit-moves/docs/spec.md) |
 | 🦎 **Paint & Hide** | `/paint-hide` | One paints a chameleon to vanish into a crazy generated scene (eyedropper, brushes, fill); the other gets 25 seconds and 3 clicks to find it. Rounds swap. | Mouse | [README](games/paint-hide/README.md) · [spec](games/paint-hide/docs/spec.md) |
 | 🎨 Blind Portrait Duel | | Coming soon | | |
 
@@ -166,6 +167,12 @@ Silly real-time games for couples who are far apart. Each of you plays on your o
 - **Gardens:** five, with burrows, wind, mud, or nothing but open ground. Both sides are always equal.
 - **Built with:** the shared kit's 30 Hz loop on the Socket.IO namespace `/petal`. Your own critter walks at once (predicted) and is corrected by the server. All art and sounds are made in code.
 
+### 🌙 Moonlit Moves
+
+- **Setup:** 2 players, a little over a minute per song, head to head. Each picks a dancer and an outfit; the host picks the song and one of three levels.
+- **Songs:** sections of steps on the beat, combos to tap out and finish on time, and lead & follow, where one makes up a move and the other echoes it.
+- **Built with:** the shared kit, on the Socket.IO namespace `/moonlit`. The music is composed in code and plays on each player's own device, where the timing is judged too, so distance doesn't matter. A timing test in the lobby covers slow headphones.
+
 ### 🦎 Paint & Hide
 
 - **Setup:** 2 players, 4 rounds, about 10 minutes. Roles swap every round.
@@ -191,7 +198,7 @@ npm run build
 npm start
 ```
 
-Then, in another terminal, expose it with a free Cloudflare tunnel. This prints an `https://….trycloudflare.com` link to send; add `/fms`, `/doodle`, `/wyr`, `/aog`, `/hns`, `/rush`, `/bomb`, `/kitchen`, `/ghost`, `/tethered`, `/two-body-problem`, `/moving-in`, `/escape`, `/carry`, `/road-trip`, `/codenames`, `/flip`, `/petal`, `/paint-hide` or `/jjinja` to go straight into a game:
+Then, in another terminal, expose it with a free Cloudflare tunnel. This prints an `https://….trycloudflare.com` link to send; add `/fms`, `/doodle`, `/wyr`, `/aog`, `/hns`, `/rush`, `/bomb`, `/kitchen`, `/ghost`, `/tethered`, `/two-body-problem`, `/moving-in`, `/escape`, `/carry`, `/road-trip`, `/codenames`, `/flip`, `/petal`, `/moonlit`, `/paint-hide` or `/jjinja` to go straight into a game:
 
 ```bash
 cloudflared tunnel --url http://localhost:3001
@@ -237,6 +244,7 @@ games/
 ├─ codenames-duet/      # @gfc/duet: co-op word clues (two secret keys), built on the kit
 ├─ flip-match/          # @gfc/flip: memory pairs, versus or together, built on the kit
 ├─ petal-panic/         # @gfc/petal: head-to-head seed-bomb arena, built on the kit
+├─ moonlit-moves/       # @gfc/moonlit: rhythm dance-off with original songs, built on the kit
 └─ paint-hide/          # @gfc/paint: paint-to-blend hide and seek, built on the kit
 kit/                     # @gfc/kit: rooms, sockets, lobby, timers and UI pieces shared by newer games
 client/                  # the portal: home page, routing, shared theme (styles.css)

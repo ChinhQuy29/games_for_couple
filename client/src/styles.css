@@ -20,6 +20,7 @@
 @source '../../games/codenames-duet/client';
 @source '../../games/flip-match/client';
 @source '../../games/petal-panic/client';
+@source '../../games/moonlit-moves/client';
 @source '../../games/paint-hide/client';
 
 /* ---------- theme tokens (shared by the portal and every game) ---------- */

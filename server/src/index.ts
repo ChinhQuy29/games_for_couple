@@ -22,6 +22,7 @@ import { registerRoadTrip } from '@gfc/roadtrip/server';
 import { registerDuet } from '@gfc/duet/server';
 import { registerFlip } from '@gfc/flip/server';
 import { registerPetal } from '@gfc/petal/server';
+import { registerMoonlit } from '@gfc/moonlit/server';
 import { registerPaint } from '@gfc/paint/server';
 import { registerWyr } from '@gfc/wyr/server';
 
@@ -69,6 +70,7 @@ registerRoadTrip(io);
 registerDuet(io);
 registerFlip(io);
 registerPetal(io);
+registerMoonlit(io);
 registerPaint(io);
 attachJjinja(httpServer);
 

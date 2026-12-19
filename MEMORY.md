@@ -32,7 +32,7 @@ A portal of silly, real-time two-player web games for a long-distance couple. Ea
 
 ## Current status (2026-12-19)
 
-**Playable games: 20.** Newest: **Petal Panic** (`/petal`, 2026-12-19), a head-to-head seed-bomb arena, and **Flip & Match** (`/flip`, 2026-11-07), a memory-pairs game.
+**Playable games: 21.** Newest: **Moonlit Moves** (`/moonlit`, 2026-12-19), a rhythm dance-off, **Petal Panic** (`/petal`, 2026-12-19), a head-to-head seed-bomb arena, and **Flip & Match** (`/flip`, 2026-11-07), a memory-pairs game.
 
 Before that, 18: The 7 earlier games, Number Rush, the 5 co-op games from [docs/coop-games-plan.md](docs/coop-games-plan.md), Moving In, and the 5 from [docs/couple-games-plan-2.md](docs/couple-games-plan-2.md): Escape Room for Two, Handle With Care, Road Trip, Codenames Duet and Paint & Hide. All of these newer games are built on the shared kit (`kit/`) and have unit tests; each was play-tested in two browser tabs at 1280×800.
 
@@ -123,6 +123,15 @@ To add a game, follow "Adding a game" in the root README: make a `games/<id>/` p
 ---
 
 ## Log
+
+### 2026-12-19: Moonlit Moves
+- **The ask:** "do the same thing with Audition", the dancing rhythm game. As with Petal Panic, that means an **original game in the genre**, not a copy: its own dancers, stage, songs and rules. The new idea is lead & follow: one makes up a move live, the other echoes it.
+- **Built** on the kit: `games/moonlit-moves` (`@gfc/moonlit`, namespace `/moonlit`). Songs are data (`shared/songs.ts`); `client/band.ts` turns them into sound.
+- **Timing:** judged on each player's own device against their own music; the server only turns milliseconds into points. The lobby's timing test handles late speakers and headphones.
+- **Gotcha:** rendering a song with `OfflineAudioContext` nodes took over 20 s, because every scheduled note stays alive. Writing samples directly takes under a second.
+- **Gotcha:** a canvas with `h-full` inside an `aspect-*` box can push the box open when it is resized. Use `absolute inset-0`.
+- **Tests:** 44, including every chart on every level and the music itself (loudness, clipping, first drum on time).
+- **Verified:** whole songs against a scripted partner, and phone sizes (emulated). **Not checked:** how the songs sound to a person, how hard the levels feel, two real people, a real phone.
 
 ### 2026-12-19: Petal Panic
 - **The ask:** a game like Boom Online to play against each other, with models and maps of our own. The user said to go with my suggestions instead of asking.
