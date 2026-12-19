@@ -20,6 +20,8 @@ import { registerEscape } from '@gfc/escape/server';
 import { registerCarry } from '@gfc/carry/server';
 import { registerRoadTrip } from '@gfc/roadtrip/server';
 import { registerDuet } from '@gfc/duet/server';
+import { registerFlip } from '@gfc/flip/server';
+import { registerPetal } from '@gfc/petal/server';
 import { registerPaint } from '@gfc/paint/server';
 import { registerWyr } from '@gfc/wyr/server';
 
@@ -65,6 +67,8 @@ registerEscape(io);
 registerCarry(io);
 registerRoadTrip(io);
 registerDuet(io);
+registerFlip(io);
+registerPetal(io);
 registerPaint(io);
 attachJjinja(httpServer);
 

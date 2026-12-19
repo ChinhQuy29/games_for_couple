@@ -23,6 +23,8 @@ Silly real-time games for couples who are far apart. Each of you plays on your o
 | 📦 **Handle With Care** | `/carry` | Two clumsy movers, one house of valuables, one truck. Small things you carry or throw; the piano and fish tank need both of you holding on. Co-op. | Keyboard or phone | [README](games/handle-with-care/README.md) · [spec](games/handle-with-care/docs/spec.md) |
 | 🚐 **Road Trip** | `/road-trip` | One of you steers; the other has the pedals and the only map. Forks, cows, potholes, fuel, six trips. Co-op. | Keyboard or phone, + a call | [README](games/road-trip/README.md) · [spec](games/road-trip/docs/spec.md) |
 | 🕵️ **Codenames Duet** | `/codenames` | 25 words, two different secret keys. Take turns giving one-word clues to find all 15 agents together, and avoid the assassins. English or Vietnamese. Co-op. | Keyboard + a call | [README](games/codenames-duet/README.md) · [spec](games/codenames-duet/docs/spec.md) |
+| 🃏 **Flip & Match** | `/flip` | A memory game: flip two tiles, find the pairs. A match keeps your turn going; 3 misses and it passes. Versus or together, 8 to 24 pairs, 5 decks. | Phone or laptop | [README](games/flip-match/README.md) · [spec](games/flip-match/docs/spec.md) |
+| 🌸 **Petal Panic** | `/petal` | Plant seed-bombs, dodge the bursts and paint the garden your color. Four critters, five gardens. Head to head. | Keyboard or phone | [README](games/petal-panic/README.md) · [spec](games/petal-panic/docs/spec.md) |
 | 🦎 **Paint & Hide** | `/paint-hide` | One paints a chameleon to vanish into a crazy generated scene (eyedropper, brushes, fill); the other gets 25 seconds and 3 clicks to find it. Rounds swap. | Mouse | [README](games/paint-hide/README.md) · [spec](games/paint-hide/docs/spec.md) |
 | 🎨 Blind Portrait Duel | | Coming soon | | |
 
@@ -151,6 +153,19 @@ Silly real-time games for couples who are far apart. Each of you plays on your o
 - **Turns:** one gives a one-word clue and a number; the other taps cards, read with the clue giver's key. An agent continues, a bystander ends the turn, an assassin loses the game. Find all 15 to win; your record carries across boards.
 - **Built with:** the shared kit, on the Socket.IO namespace `/duet`. Your partner's key is only revealed when the game is over.
 
+### 🃏 Flip & Match
+
+- **Setup:** 2 players, 5–10 minutes per board. Versus (most pairs wins) or Together (fewest misses); 8, 12, 18 or 24 pairs; 1–3 tries per turn; 5 emoji decks.
+- **Turns:** flip two tiles. A match is yours and uses no try, so you keep going; a miss uses a try and stays up for both of you to memorize. Out of tries, your partner plays.
+- **Built with:** the shared kit, on the Socket.IO namespace `/flip`. Face-down tiles' faces never leave the server.
+
+### 🌸 Petal Panic
+
+- **Setup:** 2 players, 10–15 minutes, head to head. Each picks a critter with a small perk; first to 2, 3 or 5 rounds.
+- **Rounds:** seed-bombs burst in a cross, break crates, set each other off and paint the ground. Take all of the other's hearts, or own more ground when time runs out.
+- **Gardens:** five, with burrows, wind, mud, or nothing but open ground. Both sides are always equal.
+- **Built with:** the shared kit's 30 Hz loop on the Socket.IO namespace `/petal`. Your own critter walks at once (predicted) and is corrected by the server. All art and sounds are made in code.
+
 ### 🦎 Paint & Hide
 
 - **Setup:** 2 players, 4 rounds, about 10 minutes. Roles swap every round.
@@ -176,7 +191,7 @@ npm run build
 npm start
 ```
 
-Then, in another terminal, expose it with a free Cloudflare tunnel. This prints an `https://….trycloudflare.com` link to send; add `/fms`, `/doodle`, `/wyr`, `/aog`, `/hns`, `/rush`, `/bomb`, `/kitchen`, `/ghost`, `/tethered`, `/two-body-problem`, `/moving-in`, `/escape`, `/carry`, `/road-trip`, `/codenames`, `/paint-hide` or `/jjinja` to go straight into a game:
+Then, in another terminal, expose it with a free Cloudflare tunnel. This prints an `https://….trycloudflare.com` link to send; add `/fms`, `/doodle`, `/wyr`, `/aog`, `/hns`, `/rush`, `/bomb`, `/kitchen`, `/ghost`, `/tethered`, `/two-body-problem`, `/moving-in`, `/escape`, `/carry`, `/road-trip`, `/codenames`, `/flip`, `/petal`, `/paint-hide` or `/jjinja` to go straight into a game:
 
 ```bash
 cloudflared tunnel --url http://localhost:3001
@@ -220,6 +235,8 @@ games/
 ├─ handle-with-care/    # @gfc/carry: co-op furniture moving (R.E.P.O.-style), built on the kit
 ├─ road-trip/           # @gfc/roadtrip: co-op split-controls driving, built on the kit
 ├─ codenames-duet/      # @gfc/duet: co-op word clues (two secret keys), built on the kit
+├─ flip-match/          # @gfc/flip: memory pairs, versus or together, built on the kit
+├─ petal-panic/         # @gfc/petal: head-to-head seed-bomb arena, built on the kit
 └─ paint-hide/          # @gfc/paint: paint-to-blend hide and seek, built on the kit
 kit/                     # @gfc/kit: rooms, sockets, lobby, timers and UI pieces shared by newer games
 client/                  # the portal: home page, routing, shared theme (styles.css)

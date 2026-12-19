@@ -30,9 +30,11 @@ A portal of silly, real-time two-player web games for a long-distance couple. Ea
 - **Game #18: Paint & Hide** (Meccha Chameleon-style) at `/paint-hide`, in `games/paint-hide/` (`@gfc/paint`). The last of the 5 from couple-games-plan-2.
 - **GitHub:** https://github.com/ChinhQuy29/games_for_couple (branch `main`).
 
-## Current status (2026-10-25)
+## Current status (2026-12-19)
 
-**Playable games: 18.** The 7 earlier games, Number Rush, the 5 co-op games from [docs/coop-games-plan.md](docs/coop-games-plan.md), Moving In, and the 5 from [docs/couple-games-plan-2.md](docs/couple-games-plan-2.md): Escape Room for Two, Handle With Care, Road Trip, Codenames Duet and Paint & Hide. All of these newer games are built on the shared kit (`kit/`) and have unit tests; each was play-tested in two browser tabs at 1280×800.
+**Playable games: 20.** Newest: **Petal Panic** (`/petal`, 2026-12-19), a head-to-head seed-bomb arena, and **Flip & Match** (`/flip`, 2026-11-07), a memory-pairs game.
+
+Before that, 18: The 7 earlier games, Number Rush, the 5 co-op games from [docs/coop-games-plan.md](docs/coop-games-plan.md), Moving In, and the 5 from [docs/couple-games-plan-2.md](docs/couple-games-plan-2.md): Escape Room for Two, Handle With Care, Road Trip, Codenames Duet and Paint & Hide. All of these newer games are built on the shared kit (`kit/`) and have unit tests; each was play-tested in two browser tabs at 1280×800.
 
 - **Polish pass (done 2026-10-25, see the Log):** role picker everywhere, Bomb Squad editions + 9 modules, Tethered towers + Kenney art, Hide and Seek 7 maps / 61 props, Ghost Hunt 4 houses, Two-Body 10 levels, Handle With Care 5 houses, Road Trip 6 trips with scenery, and phone controls for every keyboard game. **Not polished in this pass:** Kitchen Chaos, Moving In, Escape Room and Paint & Hide (their content is generated or story-based already); ideas for them are in the Log.
 - **What two tabs couldn't verify:** the physics/real-time games (Tethered, Two-Body, Handle With Care, Road Trip) need two real people to judge feel and difficulty, and the phone controls need a real phone (only emulated sizes were checked). Two-Body's levels 1, 6, 7, 8, 9 and 10 are proven finishable by scripted tests, and Tethered's generated towers by a reachability test. Tuning knobs are in `shared/physics.ts` (`PHYS`) and the level specs.
@@ -121,6 +123,26 @@ To add a game, follow "Adding a game" in the root README: make a `games/<id>/` p
 ---
 
 ## Log
+
+### 2026-12-19: Petal Panic
+- **The ask:** a game like Boom Online to play against each other, with models and maps of our own. The user said to go with my suggestions instead of asking.
+- **Decision:** an **original game in the same genre**, not a copy: its own name, critters, gardens, art, sounds and rules. What's new in it is the ground: bursts paint it, your color makes you faster, and the bigger share wins when time runs out.
+- **Built** on the kit's 30 Hz loop: `games/petal-panic` (`@gfc/petal`, namespace `/petal`). All numbers are in `RULES` (`shared/index.ts`), the gardens in `shared/maps.ts` (only the top half is written; the rest is mirrored).
+- **Lag:** your own critter is predicted with the same walking code as the server and gently corrected (`receive` in `client/Arena.tsx`).
+- **Tests:** 37, including garden fairness and random bots playing a full match in every garden.
+- **Verified:** a full match in two tabs, all five gardens, the guest's side, and phone sizes (375×812 and 844×390, emulated). **Not checked:** balance and feel between two real people, the lag over a real long distance, a real phone, and how the sounds actually sound.
+
+### 2026-11-07: Flip & Match
+- **The ask:** a memory game: pairs of tiles face down, 3 tries to flip, a matched pair is removed and a correct match doesn't cost a turn. "Design the best way to play it, make it, and run the server."
+- **Design choices (mine):**
+  - "3 turns" became **3 tries per turn**: a miss uses one, a match uses none. Out of tries, the partner plays with a full set. Tries can be set to 1, 2 or 3 (1 = classic).
+  - Matched tiles **stay on the board** in the finder's color instead of vanishing, so you can see who found what. The server still treats them as removed.
+  - A miss stays up 1.6 s for **both** players to memorize. After 0.7 s the next flip skips the wait.
+  - **Modes:** Versus (record of wins), or Together (fewest misses, with a best kept per board size).
+  - **Fun stats:** 🔥 streaks, 🍀 lucky (the second tile was never seen), 🙈 slips (you'd seen the tile you needed).
+  - The loser starts the next board. Faces of face-down tiles never reach the browser.
+- **Built** on the kit: `games/flip-match` (`@gfc/flip`, namespace `/flip`), 13 unit tests.
+- **Verified:** two tabs at 1280×800 over a full 12-pair game (an auto-player in each tab): streaks, misses, the turn handover, the end screen and record, "Play again" with the loser starting. Also checked at phone size (375×812). Not checked on a real phone.
 
 ### 2026-10-25: Polish pass begins: "who goes first" everywhere
 - **The ask:** polish every game:
