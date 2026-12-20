@@ -26,6 +26,10 @@ Silly real-time games for couples who are far apart. Each of you plays on your o
 | 🃏 **Flip & Match** | `/flip` | A memory game: flip two tiles, find the pairs. A match keeps your turn going; 3 misses and it passes. Versus or together, 8 to 24 pairs, 5 decks. | Phone or laptop | [README](games/flip-match/README.md) · [spec](games/flip-match/docs/spec.md) |
 | 🌸 **Petal Panic** | `/petal` | Plant seed-bombs, dodge the bursts and paint the garden your color. Four critters, five gardens. Head to head. | Keyboard or phone | [README](games/petal-panic/README.md) · [spec](games/petal-panic/docs/spec.md) |
 | 🌙 **Moonlit Moves** | `/moonlit` | A dance-off on the beat: hit the steps, land the combos, and make up moves your partner has to echo. Four original songs. Head to head. | Keyboard or phone, sound on | [README](games/moonlit-moves/README.md) · [spec](games/moonlit-moves/docs/spec.md) |
+| 🪨 **Ô Ăn Quan** | `/o-an-quan` | The traditional Vietnamese pebble game: sow your stones, jump the gap, take the mandarin. | Keyboard, mouse or phone | [README](games/o-an-quan/README.md) · [spec](games/o-an-quan/docs/spec.md) |
+| ✏️ **Cờ Caro** | `/caro` | Five in a row on squared paper, with the Vietnamese both-ends-blocked rule. | Mouse or phone | [README](games/co-caro/README.md) · [spec](games/co-caro/docs/spec.md) |
+| 🥭 **Floating Market Fling** | `/fling` | An artillery duel between two fruit boats. Read the wind, pick your fruit. | Keyboard, mouse or phone | [README](games/market-fling/README.md) · [spec](games/market-fling/docs/spec.md) |
+| 🏮 **Lantern Links** | `/links` | Race to link matching tiles with two turns or fewer, on one shared board. | Mouse or phone | [README](games/lantern-links/README.md) · [spec](games/lantern-links/docs/spec.md) |
 | 🦎 **Paint & Hide** | `/paint-hide` | One paints a chameleon to vanish into a crazy generated scene (eyedropper, brushes, fill); the other gets 25 seconds and 3 clicks to find it. Rounds swap. | Mouse | [README](games/paint-hide/README.md) · [spec](games/paint-hide/docs/spec.md) |
 | 🎨 Blind Portrait Duel | | Coming soon | | |
 
@@ -173,6 +177,16 @@ Silly real-time games for couples who are far apart. Each of you plays on your o
 - **Songs:** sections of steps on the beat, combos to tap out and finish on time, and lead & follow, where one makes up a move and the other echoes it.
 - **Built with:** the shared kit, on the Socket.IO namespace `/moonlit`. The music is composed in code and plays on each player's own device, where the timing is judged too, so distance doesn't matter. A timing test in the lobby covers slow headphones.
 
+### 🪨 Ô Ăn Quan, ✏️ Cờ Caro, 🥭 Floating Market Fling, 🏮 Lantern Links
+
+Four games inspired by what people in Vietnam grew up with. The first two are traditional and follow the real rules; the other two are originals in genres that filled net cafés and office PCs.
+
+- **Ô Ăn Quan:** each move is acted out stone by stone. Options: the *quan non* rule.
+- **Cờ Caro:** 13×13 to 19×19, blocked-at-both-ends rule on or off.
+- **Floating Market Fling:** six kinds of fruit, three places, wind that changes every turn.
+- **Lantern Links:** 30 to 72 pairs, with or without sliding tiles; the board never gets stuck.
+- **Built with:** the shared kit, on the Socket.IO namespaces `/quan`, `/caro`, `/fling` and `/links`. All turn-based or tap-based, so lag hardly matters.
+
 ### 🦎 Paint & Hide
 
 - **Setup:** 2 players, 4 rounds, about 10 minutes. Roles swap every round.
@@ -198,7 +212,7 @@ npm run build
 npm start
 ```
 
-Then, in another terminal, expose it with a free Cloudflare tunnel. This prints an `https://….trycloudflare.com` link to send; add `/fms`, `/doodle`, `/wyr`, `/aog`, `/hns`, `/rush`, `/bomb`, `/kitchen`, `/ghost`, `/tethered`, `/two-body-problem`, `/moving-in`, `/escape`, `/carry`, `/road-trip`, `/codenames`, `/flip`, `/petal`, `/moonlit`, `/paint-hide` or `/jjinja` to go straight into a game:
+Then, in another terminal, expose it with a free Cloudflare tunnel. This prints an `https://….trycloudflare.com` link to send; add `/fms`, `/doodle`, `/wyr`, `/aog`, `/hns`, `/rush`, `/bomb`, `/kitchen`, `/ghost`, `/tethered`, `/two-body-problem`, `/moving-in`, `/escape`, `/carry`, `/road-trip`, `/codenames`, `/flip`, `/petal`, `/moonlit`, `/o-an-quan`, `/caro`, `/fling`, `/links`, `/paint-hide` or `/jjinja` to go straight into a game:
 
 ```bash
 cloudflared tunnel --url http://localhost:3001
@@ -245,6 +259,10 @@ games/
 ├─ flip-match/          # @gfc/flip: memory pairs, versus or together, built on the kit
 ├─ petal-panic/         # @gfc/petal: head-to-head seed-bomb arena, built on the kit
 ├─ moonlit-moves/       # @gfc/moonlit: rhythm dance-off with original songs, built on the kit
+├─ o-an-quan/           # @gfc/quan: the traditional pebble game, built on the kit
+├─ co-caro/             # @gfc/caro: five in a row on squared paper, built on the kit
+├─ market-fling/        # @gfc/fling: fruit-throwing artillery duel, built on the kit
+├─ lantern-links/       # @gfc/links: tile-linking race, built on the kit
 └─ paint-hide/          # @gfc/paint: paint-to-blend hide and seek, built on the kit
 kit/                     # @gfc/kit: rooms, sockets, lobby, timers and UI pieces shared by newer games
 client/                  # the portal: home page, routing, shared theme (styles.css)

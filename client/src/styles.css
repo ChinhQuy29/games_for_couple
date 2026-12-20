@@ -21,6 +21,10 @@
 @source '../../games/flip-match/client';
 @source '../../games/petal-panic/client';
 @source '../../games/moonlit-moves/client';
+@source '../../games/o-an-quan/client';
+@source '../../games/co-caro/client';
+@source '../../games/market-fling/client';
+@source '../../games/lantern-links/client';
 @source '../../games/paint-hide/client';
 
 /* ---------- theme tokens (shared by the portal and every game) ---------- */

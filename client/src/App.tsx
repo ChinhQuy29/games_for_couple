@@ -18,6 +18,10 @@ import DuetApp from '@gfc/duet/client';
 import FlipApp from '@gfc/flip/client';
 import PetalApp from '@gfc/petal/client';
 import MoonlitApp from '@gfc/moonlit/client';
+import QuanApp from '@gfc/quan/client';
+import CaroApp from '@gfc/caro/client';
+import FlingApp from '@gfc/fling/client';
+import LinksApp from '@gfc/links/client';
 import PaintApp from '@gfc/paint/client';
 import WyrApp from '@gfc/wyr/client';
 import NotFound from './portal/NotFound';
@@ -46,6 +50,10 @@ export default function App() {
       <Route path="/flip/*" element={<FlipApp />} />
       <Route path="/petal/*" element={<PetalApp />} />
       <Route path="/moonlit/*" element={<MoonlitApp />} />
+      <Route path="/o-an-quan/*" element={<QuanApp />} />
+      <Route path="/caro/*" element={<CaroApp />} />
+      <Route path="/fling/*" element={<FlingApp />} />
+      <Route path="/links/*" element={<LinksApp />} />
       <Route path="/paint-hide/*" element={<PaintApp />} />
       <Route path="*" element={<NotFound />} />
     </Routes>

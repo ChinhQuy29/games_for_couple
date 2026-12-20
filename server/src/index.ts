@@ -23,6 +23,10 @@ import { registerDuet } from '@gfc/duet/server';
 import { registerFlip } from '@gfc/flip/server';
 import { registerPetal } from '@gfc/petal/server';
 import { registerMoonlit } from '@gfc/moonlit/server';
+import { registerQuan } from '@gfc/quan/server';
+import { registerCaro } from '@gfc/caro/server';
+import { registerFling } from '@gfc/fling/server';
+import { registerLinks } from '@gfc/links/server';
 import { registerPaint } from '@gfc/paint/server';
 import { registerWyr } from '@gfc/wyr/server';
 
@@ -71,6 +75,10 @@ registerDuet(io);
 registerFlip(io);
 registerPetal(io);
 registerMoonlit(io);
+registerQuan(io);
+registerCaro(io);
+registerFling(io);
+registerLinks(io);
 registerPaint(io);
 attachJjinja(httpServer);
 

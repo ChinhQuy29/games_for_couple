@@ -30,9 +30,9 @@ A portal of silly, real-time two-player web games for a long-distance couple. Ea
 - **Game #18: Paint & Hide** (Meccha Chameleon-style) at `/paint-hide`, in `games/paint-hide/` (`@gfc/paint`). The last of the 5 from couple-games-plan-2.
 - **GitHub:** https://github.com/ChinhQuy29/games_for_couple (branch `main`).
 
-## Current status (2026-12-19)
+## Current status (2026-12-20)
 
-**Playable games: 21.** Newest: **Moonlit Moves** (`/moonlit`, 2026-12-19), a rhythm dance-off, **Petal Panic** (`/petal`, 2026-12-19), a head-to-head seed-bomb arena, and **Flip & Match** (`/flip`, 2026-11-07), a memory-pairs game.
+**Playable games: 25.** Newest: **Ô Ăn Quan** (`/o-an-quan`), **Cờ Caro** (`/caro`), **Floating Market Fling** (`/fling`) and **Lantern Links** (`/links`), all 2026-12-20; before those **Moonlit Moves** (`/moonlit`, 2026-12-19), a rhythm dance-off, **Petal Panic** (`/petal`, 2026-12-19), a head-to-head seed-bomb arena, and **Flip & Match** (`/flip`, 2026-11-07), a memory-pairs game.
 
 Before that, 18: The 7 earlier games, Number Rush, the 5 co-op games from [docs/coop-games-plan.md](docs/coop-games-plan.md), Moving In, and the 5 from [docs/couple-games-plan-2.md](docs/couple-games-plan-2.md): Escape Room for Two, Handle With Care, Road Trip, Codenames Duet and Paint & Hide. All of these newer games are built on the shared kit (`kit/`) and have unit tests; each was play-tested in two browser tabs at 1280×800.
 
@@ -123,6 +123,15 @@ To add a game, follow "Adding a game" in the root README: make a `games/<id>/` p
 ---
 
 ## Log
+
+### 2026-12-20: Four games from a Vietnamese childhood
+- **The ask:** "find other games that were popular in Vietnam back in the days and recreate them for us to play".
+- **Decision:** traditional games are recreated with their real rules (**Ô Ăn Quan**, **Cờ Caro**). Commercial ones aren't copied: their genres get originals (**Floating Market Fling** for turn-based artillery, **Lantern Links** for tile linking).
+- **Pattern:** in all four, one component serves both PLAY and OVER, so the last move can finish on screen before the result shows.
+- **Ô Ăn Quan rules chosen:** mandarin = 10 points, *quan non* protected (optional), refilling on credit, the game ends when both mandarin squares are bare.
+- **Tests:** 52 across the four, including 300 random Ô Ăn Quan games and a search proving every fruit can hit in every place and wind.
+- **Verified:** each against a scripted partner in the browser, at 1280×800 and phone sizes (emulated). **Not checked:** two real people, a real phone, and whether Fling's damage numbers feel right.
+- **Ideas left over:** cờ cá ngựa, tiến lên, cờ tướng (all traditional).
 
 ### 2026-12-19: Moonlit Moves
 - **The ask:** "do the same thing with Audition", the dancing rhythm game. As with Petal Panic, that means an **original game in the genre**, not a copy: its own dancers, stage, songs and rules. The new idea is lead & follow: one makes up a move live, the other echoes it.
