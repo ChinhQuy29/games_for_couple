@@ -30,6 +30,10 @@ Silly real-time games for couples who are far apart. Each of you plays on your o
 | ✏️ **Cờ Caro** | `/caro` | Five in a row on squared paper, with the Vietnamese both-ends-blocked rule. | Mouse or phone | [README](games/co-caro/README.md) · [spec](games/co-caro/docs/spec.md) |
 | 🥭 **Floating Market Fling** | `/fling` | An artillery duel between two fruit boats. Read the wind, pick your fruit. | Keyboard, mouse or phone | [README](games/market-fling/README.md) · [spec](games/market-fling/docs/spec.md) |
 | 🏮 **Lantern Links** | `/links` | Race to link matching tiles with two turns or fewer, on one shared board. | Mouse or phone | [README](games/lantern-links/README.md) · [spec](games/lantern-links/docs/spec.md) |
+| 🛁 **Bathtub Battle** | `/tub` | Sea Battle with bath toys: hide yours, sink theirs. | Mouse or phone | [README](games/bathtub-battle/README.md) · [spec](games/bathtub-battle/docs/spec.md) |
+| 🔲 **Dots & Boxes** | `/dots` | Draw a line, close a box, go again. | Mouse or phone | [README](games/dots-boxes/README.md) · [spec](games/dots-boxes/docs/spec.md) |
+| 🍜 **Noodle Duel** | `/noodle` | Grow your noodle and bite pieces off theirs. The longer one wins. | Keyboard or phone | [README](games/noodle-duel/README.md) · [spec](games/noodle-duel/docs/spec.md) |
+| ⛳ **Pocket Putt** | `/putt` | Mini golf: nine holes, both playing at once. | Mouse, keyboard or phone | [README](games/pocket-putt/README.md) · [spec](games/pocket-putt/docs/spec.md) |
 | 🦎 **Paint & Hide** | `/paint-hide` | One paints a chameleon to vanish into a crazy generated scene (eyedropper, brushes, fill); the other gets 25 seconds and 3 clicks to find it. Rounds swap. | Mouse | [README](games/paint-hide/README.md) · [spec](games/paint-hide/docs/spec.md) |
 | 🎨 Blind Portrait Duel | | Coming soon | | |
 
@@ -187,6 +191,16 @@ Four games inspired by what people in Vietnam grew up with. The first two are tr
 - **Lantern Links:** 30 to 72 pairs, with or without sliding tiles; the board never gets stuck.
 - **Built with:** the shared kit, on the Socket.IO namespaces `/quan`, `/caro`, `/fling` and `/links`. All turn-based or tap-based, so lag hardly matters.
 
+### 🛁 Bathtub Battle, 🔲 Dots & Boxes, 🍜 Noodle Duel, ⛳ Pocket Putt
+
+Four more for the nostalgia. The first two are traditional pencil-and-paper games; the other two are originals in old favorite genres.
+
+- **Bathtub Battle:** 8×8 or 10×10, with or without another go after a hit.
+- **Dots & Boxes:** 3×3 to 7×7.
+- **Noodle Duel:** real time, but nobody is ever out; turns are queued, so a little lag is fine.
+- **Pocket Putt:** nine holes, each proven possible in par by the tests.
+- **Built with:** the shared kit, on the Socket.IO namespaces `/tub`, `/dots`, `/noodle` and `/putt`.
+
 ### 🦎 Paint & Hide
 
 - **Setup:** 2 players, 4 rounds, about 10 minutes. Roles swap every round.
@@ -212,7 +226,7 @@ npm run build
 npm start
 ```
 
-Then, in another terminal, expose it with a free Cloudflare tunnel. This prints an `https://….trycloudflare.com` link to send; add `/fms`, `/doodle`, `/wyr`, `/aog`, `/hns`, `/rush`, `/bomb`, `/kitchen`, `/ghost`, `/tethered`, `/two-body-problem`, `/moving-in`, `/escape`, `/carry`, `/road-trip`, `/codenames`, `/flip`, `/petal`, `/moonlit`, `/o-an-quan`, `/caro`, `/fling`, `/links`, `/paint-hide` or `/jjinja` to go straight into a game:
+Then, in another terminal, expose it with a free Cloudflare tunnel. This prints an `https://….trycloudflare.com` link to send; add `/fms`, `/doodle`, `/wyr`, `/aog`, `/hns`, `/rush`, `/bomb`, `/kitchen`, `/ghost`, `/tethered`, `/two-body-problem`, `/moving-in`, `/escape`, `/carry`, `/road-trip`, `/codenames`, `/flip`, `/petal`, `/moonlit`, `/o-an-quan`, `/caro`, `/fling`, `/links`, `/tub`, `/dots`, `/noodle`, `/putt`, `/paint-hide` or `/jjinja` to go straight into a game:
 
 ```bash
 cloudflared tunnel --url http://localhost:3001
@@ -263,6 +277,10 @@ games/
 ├─ co-caro/             # @gfc/caro: five in a row on squared paper, built on the kit
 ├─ market-fling/        # @gfc/fling: fruit-throwing artillery duel, built on the kit
 ├─ lantern-links/       # @gfc/links: tile-linking race, built on the kit
+├─ bathtub-battle/      # @gfc/tub: Sea Battle with bath toys, built on the kit
+├─ dots-boxes/          # @gfc/dots: dots and boxes, built on the kit
+├─ noodle-duel/         # @gfc/noodle: real-time noodle duel, built on the kit
+├─ pocket-putt/         # @gfc/putt: mini golf, built on the kit
 └─ paint-hide/          # @gfc/paint: paint-to-blend hide and seek, built on the kit
 kit/                     # @gfc/kit: rooms, sockets, lobby, timers and UI pieces shared by newer games
 client/                  # the portal: home page, routing, shared theme (styles.css)

@@ -22,6 +22,10 @@ import QuanApp from '@gfc/quan/client';
 import CaroApp from '@gfc/caro/client';
 import FlingApp from '@gfc/fling/client';
 import LinksApp from '@gfc/links/client';
+import TubApp from '@gfc/tub/client';
+import DotsApp from '@gfc/dots/client';
+import NoodleApp from '@gfc/noodle/client';
+import PuttApp from '@gfc/putt/client';
 import PaintApp from '@gfc/paint/client';
 import WyrApp from '@gfc/wyr/client';
 import NotFound from './portal/NotFound';
@@ -54,6 +58,10 @@ export default function App() {
       <Route path="/caro/*" element={<CaroApp />} />
       <Route path="/fling/*" element={<FlingApp />} />
       <Route path="/links/*" element={<LinksApp />} />
+      <Route path="/tub/*" element={<TubApp />} />
+      <Route path="/dots/*" element={<DotsApp />} />
+      <Route path="/noodle/*" element={<NoodleApp />} />
+      <Route path="/putt/*" element={<PuttApp />} />
       <Route path="/paint-hide/*" element={<PaintApp />} />
       <Route path="*" element={<NotFound />} />
     </Routes>

@@ -27,6 +27,10 @@ import { registerQuan } from '@gfc/quan/server';
 import { registerCaro } from '@gfc/caro/server';
 import { registerFling } from '@gfc/fling/server';
 import { registerLinks } from '@gfc/links/server';
+import { registerTub } from '@gfc/tub/server';
+import { registerDots } from '@gfc/dots/server';
+import { registerNoodle } from '@gfc/noodle/server';
+import { registerPutt } from '@gfc/putt/server';
 import { registerPaint } from '@gfc/paint/server';
 import { registerWyr } from '@gfc/wyr/server';
 
@@ -79,6 +83,10 @@ registerQuan(io);
 registerCaro(io);
 registerFling(io);
 registerLinks(io);
+registerTub(io);
+registerDots(io);
+registerNoodle(io);
+registerPutt(io);
 registerPaint(io);
 attachJjinja(httpServer);
 

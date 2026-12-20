@@ -32,7 +32,7 @@ A portal of silly, real-time two-player web games for a long-distance couple. Ea
 
 ## Current status (2026-12-20)
 
-**Playable games: 25.** Newest: **Ô Ăn Quan** (`/o-an-quan`), **Cờ Caro** (`/caro`), **Floating Market Fling** (`/fling`) and **Lantern Links** (`/links`), all 2026-12-20; before those **Moonlit Moves** (`/moonlit`, 2026-12-19), a rhythm dance-off, **Petal Panic** (`/petal`, 2026-12-19), a head-to-head seed-bomb arena, and **Flip & Match** (`/flip`, 2026-11-07), a memory-pairs game.
+**Playable games: 29.** Newest: **Bathtub Battle** (`/tub`), **Dots & Boxes** (`/dots`), **Noodle Duel** (`/noodle`) and **Pocket Putt** (`/putt`), 2026-12-20; the same day **Ô Ăn Quan** (`/o-an-quan`), **Cờ Caro** (`/caro`), **Floating Market Fling** (`/fling`) and **Lantern Links** (`/links`), all 2026-12-20; before those **Moonlit Moves** (`/moonlit`, 2026-12-19), a rhythm dance-off, **Petal Panic** (`/petal`, 2026-12-19), a head-to-head seed-bomb arena, and **Flip & Match** (`/flip`, 2026-11-07), a memory-pairs game.
 
 Before that, 18: The 7 earlier games, Number Rush, the 5 co-op games from [docs/coop-games-plan.md](docs/coop-games-plan.md), Moving In, and the 5 from [docs/couple-games-plan-2.md](docs/couple-games-plan-2.md): Escape Room for Two, Handle With Care, Road Trip, Codenames Duet and Paint & Hide. All of these newer games are built on the shared kit (`kit/`) and have unit tests; each was play-tested in two browser tabs at 1280×800.
 
@@ -123,6 +123,13 @@ To add a game, follow "Adding a game" in the root README: make a `games/<id>/` p
 ---
 
 ## Log
+
+### 2026-12-20: Four more for the nostalgia
+- **The ask:** more games from anywhere, fun to play with or against each other, with some nostalgia.
+- **Decision:** as before, traditional games get their real rules (**Bathtub Battle** = Sea Battle, **Dots & Boxes**); old genres get originals (**Noodle Duel** for snake, **Pocket Putt** for mini golf).
+- **Design choices:** Noodle Duel has no losing your life, only losing length, so a round always stays close. Pocket Putt has both players putting at once, so nobody waits.
+- **Tests:** 64 across the four. The Pocket Putt tests search for a way to finish every hole in par; keep that when adding holes.
+- **Verified:** each against a scripted partner in the browser, at 1280×800 and phone sizes (emulated). **Not checked:** two real people, a real phone, and Noodle Duel over a real long distance (it's the only one of the four that runs in real time).
 
 ### 2026-12-20: Four games from a Vietnamese childhood
 - **The ask:** "find other games that were popular in Vietnam back in the days and recreate them for us to play".
